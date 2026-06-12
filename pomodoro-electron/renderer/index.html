@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+    <title>🍅 番茄钟 - Pomodoro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- ── 标题 ── -->
+        <header class="header">
+            <h1 class="title" id="titleText">🍅 番茄钟</h1>
+            <p class="subtitle" id="subtitleText">准备开始工作</p>
+        </header>
+
+        <!-- ── 进度环 ── -->
+        <div class="ring-container">
+            <svg class="progress-ring" viewBox="0 0 240 240">
+                <!-- 背景环 -->
+                <circle class="ring-bg"
+                        cx="120" cy="120" r="100"
+                        fill="none"
+                        stroke="#1e1e38"
+                        stroke-width="10" />
+                <!-- 进度弧 -->
+                <circle class="ring-progress"
+                        cx="120" cy="120" r="100"
+                        fill="none"
+                        stroke="#e74c3c"
+                        stroke-width="10"
+                        stroke-linecap="round"
+                        id="progressCircle" />
+            </svg>
+            <!-- 中心时间 -->
+            <div class="ring-center">
+                <span class="time-display" id="timeDisplay">25:00</span>
+                <span class="session-label" id="sessionLabel">工作时间</span>
+            </div>
+        </div>
+
+        <!-- ── 番茄计数点 ── -->
+        <div class="dots-row" id="dotsRow">
+            <span class="dot">○</span>
+            <span class="dot">○</span>
+            <span class="dot">○</span>
+            <span class="dot">○</span>
+        </div>
+
+        <!-- ── 控制按钮 ── -->
+        <div class="controls">
+            <button class="btn btn-start" id="btnStart" onclick="toggleTimer()">
+                ▶ 开 始
+            </button>
+            <button class="btn btn-reset" onclick="resetTimer()">
+                ↺ 重 置
+            </button>
+            <button class="btn btn-skip" onclick="skipTimer()">
+                ⏭ 跳 过
+            </button>
+        </div>
+
+        <!-- ── 模式切换 ── -->
+        <div class="mode-switch">
+            <button class="mode-btn mode-work active" id="modeWork" onclick="setWork()">
+                🍅 工作
+            </button>
+            <button class="mode-btn mode-short" id="modeShort" onclick="setShortBreak()">
+                ☕ 短休息
+            </button>
+            <button class="mode-btn mode-long" id="modeLong" onclick="setLongBreak()">
+                😴 长休息
+            </button>
+        </div>
+
+        <!-- ── 底部选项 ── -->
+        <div class="bottom-bar">
+            <label class="toggle-label">
+                <input type="checkbox" id="toggleTop" checked onchange="toggleAlwaysOnTop()">
+                <span>📌 置顶</span>
+            </label>
+            <label class="toggle-label">
+                <input type="checkbox" id="toggleMute" onchange="toggleMute()">
+                <span>🔇 静音</span>
+            </label>
+        </div>
+
+        <!-- ── 统计 ── -->
+        <p class="stats" id="statsText">📊 本轮: 0 个番茄 | 今日: 0 个 | 时长: 25 分钟</p>
+
+        <!-- ── 通知弹窗 ── -->
+        <div class="notification" id="notification">
+            <div class="notif-content">
+                <p class="notif-title" id="notifTitle"></p>
+                <p class="notif-body" id="notifBody"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
